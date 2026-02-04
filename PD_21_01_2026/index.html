@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Atmiņas spēle</h1>
+<p>Atrodi vienādus emoji pārus</p>
+<p>Centies iegaumēt!</p>
+
+<div id="game" style="display: grid; grid-template-columns: repeat(4, 60px); gap: 10px;"></div>
+
+<script>
+  const emojis = ["🍎","🍎","🍌","🍌","🍇","🍇","🍒","🍒"];
+  emojis.sort(() => 0.5 - Math.random());
+
+  const game = document.getElementById("game");
+  let first = null;
+  let second = null;
+  let lock = false;
+
+  emojis.forEach(emoji => {
+    const card = document.createElement("button");
+    card.style.height = "60px";
+    card.style.fontSize = "30px";
+    card.textContent = "❓";
+
+    card.onclick = () => {
+      if (lock || card.textContent !== "❓") return;
+
+      card.textContent = emoji;
+
+      if (!first) {
+        first = card;
+      } else {
+        second = card;
+        lock = true;
+
+        if (first.textContent === second.textContent) {
+          first = null;
+          second = null;
+          lock = false;
+        } else {
+          setTimeout(() => {
+            first.textContent = "❓";
+            second.textContent = "❓";
+            first = null;
+            second = null;
+            lock = false;
+          }, 800);
+        }
+      }
+    };
+
+    game.appendChild(card);
+  });
+</script>
+</body>
+</html>
